@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metin's App Store — Desktop Utilities</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Metin's Software Hub</h1>
+            <p>Secure desktop utilities and test automation tools for Windows</p>
+        </div>
+    </header>
+    <main class="container">
+        <!-- Search & Filter Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search apps by name or description..." autocomplete="off">
+        </div>
+        <!-- App Grid -->
+        <div class="grid" id="appGrid">
+            <!-- App 1: Radio Player Widget -->
+            <div class="card" data-name="radio player widget vlc desktop audio stream">
+                <div>
+                    <div class="card-top">
+                        <h3>Radio Player Widget</h3>
+                        <span class="badge">v1.0.0</span>
+                    </div>
+                    <div class="meta">
+                        <span>Platform: Windows (.exe)</span>
+                        <span>Size: ~15 MB</span>
+                    </div>
+                    <p>A compact, always-on-top desktop radio player widget powered by VLC. Supports .mp3, .pls, .m3u, and AAC streams with custom station management and auto-persistence.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="downloads-count">Downloads: <b id="dl-radio">124</b></span>
+                    <a href="./downloads/radio-player.exe" class="btn-download" onclick="trackDownload('radio')">Download .exe</a>
+                </div>
+            </div>
+            <!-- App 2: Desigo UI Test Runner -->
+            <div class="card" data-name="desigo ui test runner playwright pytest siemens bacnet automation">
+                <div>
+                    <div class="card-top">
+                        <h3>Desigo UI Test Runner</h3>
+                        <span class="badge">v1.1.0</span>
+                    </div>
+                    <div class="meta">
+                        <span>Platform: Windows (.exe)</span>
+                        <span>Size: ~28 MB</span>
+                    </div>
+                    <p>Tkinter desktop application wrapper for running Playwright and pytest suites against Siemens Desigo BACnet device web interfaces with consolidated PDF reporting.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="downloads-count">Downloads: <b id="dl-desigo">89</b></span>
+                    <a href="./downloads/desigo-test-runner.exe" class="btn-download" onclick="trackDownload('desigo')">Download .exe</a>
+                </div>
+            </div>
+            <!-- Placeholder for future apps -->
+            <!-- 
+            <div class="card" data-name="app name">
+                <div>
+                    <div class="card-top">
+                        <h3>New App Name</h3>
+                        <span class="badge">v1.0.0</span>
+                    </div>
+                    <div class="meta">
+                        <span>Platform: Windows (.exe)</span>
+                        <span>Size: -- MB</span>
+                    </div>
+                    <p>Description of your new tool goes here.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="downloads-count">Downloads: <b>0</b></span>
+                    <a href="./downloads/new-app.exe" class="btn-download">Download .exe</a>
+                </div>
+            </div> 
+            -->
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Metin QA. Hosted on Cloudflare Pages.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
