@@ -1,4 +1,4 @@
-const CORRECT_PASSWORD = "metin2026"; // Change to your desired password
+const CORRECT_PASSWORD = "mercedes190"; // Change to your desired password
 let isAuthenticated = false;
 
 // Toggle modal visibility
@@ -49,20 +49,37 @@ function injectSecuredApps() {
     const grid = document.getElementById('appGrid');
 
     const securedAppHTML = `
-        <div class="card secured-card" data-name="enterprise audit tool internal security restricted">
+        <div class="card secured-card" data-name="Siemens Multi output signal generator">
             <div class="card-inner">
                 <div class="card-top">
-                    <h3>AUDIT_SUITE_PRO.EXE</h3>
+                    <h4>MULTI_OUTPUT_SIGNAL_GENERATOR.EXE</h4>
                     <span class="badge secured">RESTRICTED_ACCESS</span>
                 </div>
                 <div class="meta">
                     <span>SYS: WINDOWS_X64</span>
                     <span>ENC: AES-256-GCM</span>
                 </div>
-                <p>Internal enterprise security auditing utility for deep packet inspection and network vulnerability scanning. Clearance verified.</p>
+                <p>Multi output signal generator for Siemens industrial applications. For simulating various signal outputs. Such as analog, digital, and PWM signals. This software must be used with additional signal box based on arduino.</p>
             </div>
             <div class="card-footer">
-                <a href="./downloads/audit-suite-pro.exe" class="btn-download secured-btn">DECRYPT_DOWNLOAD</a>
+                <a href="https://drive.google.com/uc?export=download&id=1P_cIKirpk3g89iu0h-JBQVC4cISwUgnj" class="btn-download secured-btn">DECRYPT_DOWNLOAD</a>
+            </div>
+        </div>
+
+        <div class="card secured-card" data-name="Siemens PXC discovery tool (internal)">
+            <div class="card-inner">
+                <div class="card-top">
+                    <h4>PXC_DISCOVERY_TOOL.EXE</h4>
+                    <span class="badge secured">RESTRICTED_ACCESS</span>
+                </div>
+                <div class="meta">
+                    <span>SYS: WINDOWS_X64</span>
+                    <span>ENC: AES-256-GCM</span>
+                </div>
+                <p>Internal PXC discovery tool for Siemens device diagnostics. Requires nmap and solid network knowledge.</p>
+            </div>
+            <div class="card-footer">
+                <a href="https://drive.google.com/uc?export=download&id=1ojEFid-NdkGrVqnkRyY4deMqcX-YyJjI" class="btn-download secured-btn">DECRYPT_DOWNLOAD</a>
             </div>
         </div>
     `;
