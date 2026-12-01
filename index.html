@@ -3,83 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metin's App Store — Desktop Utilities</title>
+    <title>SOFTWARE_HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Cyberpunk Grid Background Overlay -->
+    <div class="cyber-grid"></div>
     <header>
         <div class="header-content">
-            <h1>Metin's Software Hub</h1>
-            <p>Secure desktop utilities and test automation tools for Windows</p>
+            <div class="header-top-row">
+                <p class="subtitle">&gt;&gt; SECURE_DEPLOYMENT_HUB_V1.0</p>
+                <button class="btn-auth-trigger" id="authBtn" onclick="toggleAuthModal()">🔒 SECURE_AUTH</button>
+            </div>
+            <h1 class="glitch">SOFTWARE_HUB</h1>
         </div>
     </header>
     <main class="container">
-        <!-- Search & Filter Bar -->
+        <!-- Terminal Search Bar -->
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search apps by name or description..." autocomplete="off">
+            <span class="prompt">&gt;</span>
+            <input type="text" id="searchInput" placeholder="SEARCH_DATABASE [app name, keyword]..." autocomplete="off" spellcheck="false">
         </div>
         <!-- App Grid -->
         <div class="grid" id="appGrid">
-            <!-- App 1: Radio Player Widget -->
+            <!-- FREE APP 1: Radio Player Widget -->
             <div class="card" data-name="radio player widget vlc desktop audio stream">
-                <div>
+                <div class="card-inner">
                     <div class="card-top">
-                        <h3>Radio Player Widget</h3>
-                        <span class="badge">v1.0.0</span>
+                        <h3>RADIO_PLAYER.EXE</h3>
+                        <span class="badge free">FREE_ACCESS</span>
                     </div>
                     <div class="meta">
-                        <span>Platform: Windows (.exe)</span>
-                        <span>Size: ~15 MB</span>
+                        <span>SYS: WINDOWS_X64</span>
+                        <span>ENC: VLC_CORE</span>
                     </div>
-                    <p>A compact, always-on-top desktop radio player widget powered by VLC. Supports .mp3, .pls, .m3u, and AAC streams with custom station management and auto-persistence.</p>
+                    <p>A desktop audio streaming widget designed with an old Pioneer vintage amplifier aesthetic. Features instant access to global radio stations and a custom configuration panel to add your own stream URLs (.mp3, .pls, .m3u).</p>
                 </div>
                 <div class="card-footer">
-                    <span class="downloads-count">Downloads: <b id="dl-radio">124</b></span>
-                    <a href="./downloads/radio-player.exe" class="btn-download" onclick="trackDownload('radio')">Download .exe</a>
+                    <a href="./downloads/radio.exe" class="btn-download">EXEC_DOWNLOAD</a>
                 </div>
             </div>
-            <!-- App 2: Desigo UI Test Runner -->
-            <div class="card" data-name="desigo ui test runner playwright pytest siemens bacnet automation">
-                <div>
+            <!-- FREE APP 2: Siemens Device Repair Tool -->
+            <div class="card" data-name="siemens device repair tool pxc openport firmware low level commands">
+                <div class="card-inner">
                     <div class="card-top">
-                        <h3>Desigo UI Test Runner</h3>
-                        <span class="badge">v1.1.0</span>
+                        <h3>SIEMENS_DEVICE_REPAIR.EXE</h3>
+                        <span class="badge free">FREE_ACCESS</span>
                     </div>
                     <div class="meta">
-                        <span>Platform: Windows (.exe)</span>
-                        <span>Size: ~28 MB</span>
+                        <span>SYS: WINDOWS_X64</span>
+                        <span>ENC: LOW_LEVEL_PXC</span>
                     </div>
-                    <p>Tkinter desktop application wrapper for running Playwright and pytest suites against Siemens Desigo BACnet device web interfaces with consolidated PDF reporting.</p>
+                    <p>Advanced diagnostic and recovery utility engineered to execute low-level Siemens PXC commands and manage openport device firmware flashing operations. (Requires valid .ppk key authorization).</p>
                 </div>
                 <div class="card-footer">
-                    <span class="downloads-count">Downloads: <b id="dl-desigo">89</b></span>
-                    <a href="./downloads/desigo-test-runner.exe" class="btn-download" onclick="trackDownload('desigo')">Download .exe</a>
+                    <a href="./downloads/SiemensDeviceScanner&ToolBox-v3.0.exe" class="btn-download">EXEC_DOWNLOAD</a>
                 </div>
             </div>
-            <!-- Placeholder for future apps -->
-            <!-- 
-            <div class="card" data-name="app name">
-                <div>
-                    <div class="card-top">
-                        <h3>New App Name</h3>
-                        <span class="badge">v1.0.0</span>
-                    </div>
-                    <div class="meta">
-                        <span>Platform: Windows (.exe)</span>
-                        <span>Size: -- MB</span>
-                    </div>
-                    <p>Description of your new tool goes here.</p>
-                </div>
-                <div class="card-footer">
-                    <span class="downloads-count">Downloads: <b>0</b></span>
-                    <a href="./downloads/new-app.exe" class="btn-download">Download .exe</a>
-                </div>
-            </div> 
-            -->
         </div>
     </main>
+    <!-- Password Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <h3>&gt;&gt; ACCESS_RESTRICTED</h3>
+            <p>Enter clearance password to unlock secured binaries:</p>
+            <input type="password" id="passInput" placeholder="Enter password..." autocomplete="current-password">
+            <div class="modal-buttons">
+                <button class="btn-modal cancel" onclick="toggleAuthModal()">ABORT</button>
+                <button class="btn-modal confirm" onclick="verifyPassword()">UNLOCK</button>
+            </div>
+            <p id="modalError" class="modal-error"></p>
+        </div>
+    </div>
     <footer>
-        <p>&copy; 2026 Metin QA. Hosted on Cloudflare Pages.</p>
+        <p>&copy; 2026 METIN_QA // SECURE_GRID.HOSTED_ON_CLOUDFLARE</p>
     </footer>
     <script src="script.js"></script>
 </body>

@@ -1,4 +1,81 @@
-// Live search / filter functionality
+const CORRECT_PASSWORD = "metin2026"; // Change to your desired password
+let isAuthenticated = false;
+
+// Toggle modal visibility
+function toggleAuthModal() {
+    const modal = document.getElementById('authModal');
+    const isVisible = modal.style.display === 'flex';
+    
+    // If authenticated, clicking the button shouldn't open the modal again
+    if (isVisible) {
+        modal.style.display = 'none';
+    } else {
+        if (isAuthenticated) return; // Keep modal closed if already logged in
+        modal.style.display = 'flex';
+        document.getElementById('passInput').value = '';
+        document.getElementById('modalError').textContent = '';
+        document.getElementById('passInput').focus();
+    }
+}
+
+// Verify password and inject secured apps once
+function verifyPassword() {
+    const input = document.getElementById('passInput').value;
+    const errorEl = document.getElementById('modalError');
+
+    if (input === CORRECT_PASSWORD) {
+        isAuthenticated = true;
+        
+        // Update auth button state
+        const authBtn = document.getElementById('authBtn');
+        authBtn.textContent = "🔓 CLEARANCE_GRANTED";
+        authBtn.style.color = "var(--neon-green)";
+        authBtn.style.borderColor = "var(--neon-green)";
+
+        // Inject secured apps only if not already injected
+        if (!document.querySelector('.secured-card')) {
+            injectSecuredApps();
+        }
+
+        // Close modal properly
+        document.getElementById('authModal').style.display = 'none';
+    } else {
+        errorEl.textContent = "ACCESS_DENIED: Invalid security clearance key.";
+    }
+}
+
+// Function to render protected apps when logged in
+function injectSecuredApps() {
+    const grid = document.getElementById('appGrid');
+
+    const securedAppHTML = `
+        <div class="card secured-card" data-name="enterprise audit tool internal security restricted">
+            <div class="card-inner">
+                <div class="card-top">
+                    <h3>AUDIT_SUITE_PRO.EXE</h3>
+                    <span class="badge secured">RESTRICTED_ACCESS</span>
+                </div>
+                <div class="meta">
+                    <span>SYS: WINDOWS_X64</span>
+                    <span>ENC: AES-256-GCM</span>
+                </div>
+                <p>Internal enterprise security auditing utility for deep packet inspection and network vulnerability scanning. Clearance verified.</p>
+            </div>
+            <div class="card-footer">
+                <a href="./downloads/audit-suite-pro.exe" class="btn-download secured-btn">DECRYPT_DOWNLOAD</a>
+            </div>
+        </div>
+    `;
+
+    grid.insertAdjacentHTML('beforeend', securedAppHTML);
+}
+
+// Allow Enter key to submit modal
+document.getElementById('passInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') verifyPassword();
+});
+
+// Search filter
 document.getElementById('searchInput').addEventListener('input', function (e) {
     const term = e.target.value.toLowerCase().trim();
     const cards = document.querySelectorAll('.card');
@@ -9,29 +86,6 @@ document.getElementById('searchInput').addEventListener('input', function (e) {
             card.style.display = 'flex';
         } else {
             card.style.display = 'none';
-        }
-    });
-});
-
-// Simple local download counter simulation (persists in localStorage)
-function trackDownload(appKey) {
-    let count = parseInt(localStorage.getItem('dl_' + appKey) || (appKey === 'radio' ? 124 : 89));
-    count++;
-    localStorage.setItem('dl_' + appKey, count);
-    
-    const countEl = document.getElementById('dl-' + appKey);
-    if (countEl) {
-        countEl.textContent = count;
-    }
-}
-
-// Load saved download counts on startup
-window.addEventListener('DOMContentLoaded', () => {
-    ['radio', 'desigo'].forEach(appKey => {
-        const saved = localStorage.getItem('dl_' + appKey);
-        if (saved) {
-            const countEl = document.getElementById('dl-' + appKey);
-            if (countEl) countEl.textContent = saved;
         }
     });
 });
